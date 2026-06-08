@@ -57,6 +57,7 @@ export const updateUserRoleController = async (req, res) => {
         .send({ message: "User not found or no changes made." });
     }
     res.send({ message: "User role updated successfully.", result });
+    console.log("Server response for role update:", res.data);
   } catch (error) {
     console.error(error);
     res.status(500).send({ message: "Error updating user role", error });

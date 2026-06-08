@@ -1,4 +1,8 @@
-import { createPaymentIntent, getAllPayments, savePayment } from "../models/paymentModel.js";
+import {
+  createPaymentIntent,
+  getAllPayments,
+  savePayment,
+} from "../models/paymentModel.js";
 
 export const createPaymentIntentController = async (req, res) => {
   try {
@@ -7,6 +11,8 @@ export const createPaymentIntentController = async (req, res) => {
     res.send({
       clientSecret,
     });
+
+
   } catch (error) {
     console.error(error);
     res.status(500).send({ message: "Error creating payment intent", error });
@@ -25,11 +31,11 @@ export const createPaymentController = async (req, res) => {
 };
 
 export const getAllPaymentsController = async (req, res) => {
-    try {
-      const payments = await getAllPayments();
-      res.send(payments);
-    } catch (error) {
-      console.error(error);
-      res.status(500).send({ message: "Error fetching payments", error });
-    }
-  };
+  try {
+    const payments = await getAllPayments();
+    res.send(payments);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send({ message: "Error fetching payments", error });
+  }
+};

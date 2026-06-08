@@ -11,6 +11,8 @@ export const createPaymentIntent = async (price) => {
     payment_method_types: ["card"],
   });
 
+  
+
   return paymentIntent.client_secret;
 };
 

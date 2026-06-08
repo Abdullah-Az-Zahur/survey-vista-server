@@ -26,6 +26,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Routes
+// Routes
 app.use("/auth", authRoutes);
 
 app.get("/", (req, res) => {
