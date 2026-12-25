@@ -3,21 +3,28 @@ import {
   getAllUsersController,
   getUserByEmailController,
   saveUserController,
-  updateUserPaymentRoleController,
   updateUserRoleController,
 } from "../controllers/userController.js";
+import { verifyAdmin, verifySelfOrAdmin } from "../middleware/verifyRole.js";
+import { verifyToken } from "../middleware/verifyToken.js";
 
 const router = express.Router();
 
-// Get requests
-router.get("/users", getAllUsersController);
-router.get("/user/:email", getUserByEmailController);
+router.get("/users", verifyToken, verifyAdmin, getAllUsersController);
+router.get(
+  "/user/:email",
+  verifyToken,
+  verifySelfOrAdmin,
+  getUserByEmailController
+);
 
-// Put requests
-router.put("/user", saveUserController);
+router.put("/user", verifyToken, saveUserController);
 
-// Patch requests
-router.patch("/users/update/:email", updateUserRoleController);
-router.patch("/users/:email", updateUserPaymentRoleController);
+router.patch(
+  "/users/update/:email",
+  verifyToken,
+  verifyAdmin,
+  updateUserRoleController
+);
 
 export default router;

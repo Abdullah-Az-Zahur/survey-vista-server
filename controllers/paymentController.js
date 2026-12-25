@@ -1,41 +1,45 @@
 import {
+  confirmAndSavePayment,
   createPaymentIntent,
   getAllPayments,
-  savePayment,
 } from "../models/paymentModel.js";
 
 export const createPaymentIntentController = async (req, res) => {
   try {
-    const { price } = req.body;
-    const clientSecret = await createPaymentIntent(price);
-    res.send({
-      clientSecret,
-    });
-
-
+    const paymentIntent = await createPaymentIntent(req.user.email);
+    return res.send(paymentIntent);
   } catch (error) {
-    console.error(error);
-    res.status(500).send({ message: "Error creating payment intent", error });
+    console.error("Unable to create payment intent:", error);
+    return res.status(500).send({ message: "Unable to start payment." });
   }
 };
 
 export const createPaymentController = async (req, res) => {
   try {
-    const payment = req.body;
-    const paymentResult = await savePayment(payment);
-    res.send({ paymentResult });
+    const paymentIntentId = String(req.body?.paymentIntentId || "");
+    if (!paymentIntentId) {
+      return res.status(400).send({ message: "Payment intent ID is required." });
+    }
+    const result = await confirmAndSavePayment(paymentIntentId, req.user.email);
+    return res.send({ paymentResult: result });
   } catch (error) {
-    console.error(error);
-    res.status(500).send({ message: "Error saving payment", error });
+    if (error.code === "PAYMENT_NOT_VERIFIED") {
+      return res.status(402).send({ message: error.message });
+    }
+    if (error.code === "PAYMENT_USER_NOT_FOUND") {
+      return res.status(404).send({ message: error.message });
+    }
+    console.error("Unable to confirm payment:", error);
+    return res.status(500).send({ message: "Unable to confirm payment." });
   }
 };
 
 export const getAllPaymentsController = async (req, res) => {
   try {
     const payments = await getAllPayments();
-    res.send(payments);
+    return res.send(payments);
   } catch (error) {
-    console.error(error);
-    res.status(500).send({ message: "Error fetching payments", error });
+    console.error("Unable to fetch payments:", error);
+    return res.status(500).send({ message: "Unable to fetch payments." });
   }
 };
