@@ -3,6 +3,12 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import surveyRoutes from "./routes/surveyRoutes.js";
+import surveyResultRoutes from "./routes/surveyResultRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
+import corsOptions from "./config/corsOptions.js";
 
 dotenv.config();
 
@@ -10,23 +16,16 @@ const app = express();
 const port = process.env.PORT || 5000;
 
 // middleware
-const corsOptions = {
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://localhost:5000",
-    "https://survey-vista.web.app",
-  ],
-  credentials: true,
-  optionSuccessStatus: 200,
-};
-
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
-// Routes
-app.use("/auth", authRoutes);
+app.use(authRoutes);
+app.use(userRoutes);
+app.use(surveyRoutes);
+app.use(surveyResultRoutes);
+app.use(paymentRoutes);
+app.use(reportRoutes);
 
 app.get("/", (req, res) => {
   res.send("survey vista start");

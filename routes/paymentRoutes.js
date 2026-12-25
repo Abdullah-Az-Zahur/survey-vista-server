@@ -4,14 +4,15 @@ import {
   createPaymentIntentController,
   getAllPaymentsController,
 } from "../controllers/paymentController.js";
+import { verifyAdmin } from "../middleware/verifyRole.js";
+import { verifyToken } from "../middleware/verifyToken.js";
 
 const router = express.Router();
 
 // Get request
-router.get("/payments", getAllPaymentsController);
+router.get("/payments", verifyToken, verifyAdmin, getAllPaymentsController);
 
-// Post request
-router.post("/create-payment-intent", createPaymentIntentController);
-router.post("/payments", createPaymentController);
+router.post("/create-payment-intent", verifyToken, createPaymentIntentController);
+router.post("/payments", verifyToken, createPaymentController);
 
 export default router;
